@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Khubaib Imtiaz - Senior Software Engineer</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            overflow-x: hidden;
+        }
+
+        /* Navigation - FIXED: Added proper nav height and scroll offset */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            height: 80px; /* Fixed height */
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 0;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(15, 15, 35, 0.98);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            height: 100%;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00d4ff;
+            text-decoration: none;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #00d4ff, 0 0 10px #00d4ff; }
+            to { text-shadow: 0 0 10px #00d4ff, 0 0 20px #00d4ff, 0 0 30px #00d4ff; }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 1rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00d4ff, #0099cc);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: #00d4ff;
+        }
+
+        /* FIXED: All sections now have proper top margin to account for fixed nav */
+        section {
+            padding: 5rem 0;
+            position: relative;
+            margin-top: 0; /* Reset margin */
+        }
+
+        section:first-of-type {
+            margin-top: 80px; /* Account for fixed nav height */
+        }
+
+        /* Hero Section */
+        .hero {
+            height: calc(100vh - 80px); /* Subtract nav height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px; /* Account for nav */
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%2300d4ff" stop-opacity="0.1"/><stop offset="100%" stop-color="%2300d4ff" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="100" fill="url(%23a)"><animate attributeName="cx" values="200;800;200" dur="20s" repeatCount="indefinite"/></circle><circle cx="800" cy="300" r="150" fill="url(%23a)"><animate attributeName="cy" values="300;700;300" dur="25s" repeatCount="indefinite"/></circle><circle cx="400" cy="600" r="120" fill="url(%23a)"><animate attributeName="cx" values="400;100;400" dur="18s" repeatCount="indefinite"/></circle></svg>') center/cover;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .hero-content {
+            text-align: center;
+            color: white;
+            z-index: 2;
+            position: relative;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #00d4ff, #0099cc, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: slideInLeft 1s ease-out 0.5s both;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-content h2 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #b3b3b3;
+            animation: slideInRight 1s ease-out 0.7s both;
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeIn 1s ease-out 1s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .cta-button {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-button.primary {
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: white;
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            color: #00d4ff;
+            border: 2px solid #00d4ff;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: white;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, #00d4ff, #0099cc);
+        }
+
+        /* About Section */
+        .about {
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            color: #e0e0e0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-text h3 {
+            color: #00d4ff;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.1);
+            border-color: rgba(0, 212, 255, 0.5);
+        }
+
+        .skill-category h4 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: rgba(0, 212, 255, 0.1);
+            color: #00d4ff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        /* Experience Section */
+        .experience {
+            background: rgba(22, 33, 62, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, #00d4ff, #0099cc);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            width: 50%;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            padding-right: 2rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 2rem;
+        }
+
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 212, 255, 0.15);
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 20px;
+            height: 20px;
+            background: #00d4ff;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            border: 4px solid #0f0f23;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -31px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -31px;
+        }
+
+        .timeline-content h3 {
+            color: #00d4ff;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content .company {
+            color: #ffffff;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content .date {
+            color: #b3b3b3;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-content ul {
+            color: #e0e0e0;
+            list-style: none;
+        }
+
+        .timeline-content li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .timeline-content li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: #00d4ff;
+            font-size: 0.8rem;
+        }
+
+        /* Projects Section */
+        .projects {
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .project-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            color: #00d4ff;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: rgba(0, 212, 255, 0.2);
+            border-color: #00d4ff;
+            transform: translateY(-2px);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #00d4ff, #0099cc);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+            border-color: rgba(0, 212, 255, 0.5);
+        }
+
+        .project-image {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.1);
+        }
+
+        .project-overlay {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(0, 212, 255, 0.9);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .project-content {
+            padding: 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-content h3 {
+            color: #00d4ff;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-content p {
+            color: #e0e0e0;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            background: rgba(0, 212, 255, 0.1);
+            color: #00d4ff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .project-link {
+            color: #00d4ff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border: 1px solid rgba(0, 212, 255, 0.5);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .project-link:hover {
+            background: rgba(0, 212, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Achievements Section */
+        .achievements {
+            background: rgba(22, 33, 62, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .achievement-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 212, 255, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.1);
+        }
+
+        .achievement-icon {
+            font-size: 3rem;
+            color: #00d4ff;
+            margin-bottom: 1rem;
+        }
+
+        .achievement-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #00d4ff;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-label {
+            color: #e0e0e0;
+            font-size: 1.1rem;
+        }
+
+        /* Testimonials Section - UPDATED with Upwork-style reviews */
+        .testimonials {
+            background: rgba(26, 26, 46, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .testimonials-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 4rem;
+            color: #00d4ff;
+            position: absolute;
+            top: 1rem;
+            left: 2rem;
+            opacity: 0.3;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stars {
+            color: #ffd700;
+            font-size: 1.2rem;
+        }
+
+        .testimonial-platform {
+            background: #00875A;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .testimonial-text {
+            color: #e0e0e0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            color: #00d4ff;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .testimonial-role {
+            color: #b3b3b3;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .testimonial-project {
+            color: #00d4ff;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: rgba(22, 33, 62, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .contact-info h3 {
+            color: #00d4ff;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            color: #e0e0e0;
+        }
+
+        .contact-item i {
+            color: #00d4ff;
+            font-size: 1.2rem;
+            margin-right: 1rem;
+            width: 30px;
+        }
+
+        .contact-item a {
+            color: #e0e0e0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: #00d4ff;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 50%;
+            color: #00d4ff;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: rgba(0, 212, 255, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #00d4ff;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #00d4ff, #0099cc);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 15, 35, 0.95);
+            padding: 2rem 0;
+            text-align: center;
+            color: #b3b3b3;
+            border-top: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content h2 {
+                font-size: 1.3rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 60px !important;
+                padding-right: 0 !important;
+            }
+
+            .timeline-item .timeline-content::before {
+                left: -31px !important;
+                right: auto !important;
+            }
+
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Animation on scroll */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Particles background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #00d4ff;
+            border-radius: 50%;
+            animation: float-particle 15s infinite linear;
+        }
+
+        @keyframes float-particle {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) translateX(100px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles Background -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Khubaib Imtiaz</a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Muhammad Khubaib Imtiaz</h1>
+            <h2>Senior Software Engineer | Kotlin Multiplatform Expert</h2>
+            <p style="font-size: 1.1rem; color: #b3b3b3; margin-bottom: 2rem; max-width: 600px;">
+                6+ years of expertise in Android & cross-platform mobile development. 
+                Specialized in building scalable solutions that serve thousands of users globally.
+            </p>
+            <div class="cta-buttons">
+                <a href="#projects" class="cta-button primary">View My Work</a>
+                <a href="#contact" class="cta-button secondary">Get In Touch</a>
+                <a href="https://github.com/KhubaibKhan4/" target="_blank" class="cta-button secondary">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">About Me</h2>
+            <div class="about-content animate-on-scroll">
+                <div class="about-text">
+                    <h3>Professional Summary</h3>
+                    <p>
+                        Senior Software Engineer with 6+ years of expertise in Android and cross-platform mobile development. 
+                        Currently leading architecture and development of cross-platform applications using Kotlin Multiplatform 
+                        at Magnate, Dublin, serving thousands of users globally.
+                    </p>
+                    <p>
+                        I specialize in Kotlin Multiplatform, Compose Multiplatform, and iOS development with Swift. 
+                        My proven track record includes leading technical teams, optimizing application performance by up to 60%, 
+                        and delivering scalable solutions with clean architecture and SOLID principles.
+                    </p>
+                    <p>
+                        As a Community Lead at Kotzilla, I actively contribute to open-source projects and help shape 
+                        the Koin framework roadmap while supporting the developer community through educational content creation.
+                    </p>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-category animate-on-scroll">
+                        <h4><i class="fas fa-mobile-alt"></i> Mobile Development</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Kotlin</span>
+                            <span class="skill-tag">Swift</span>
+                            <span class="skill-tag">Android Native</span>
+                            <span class="skill-tag">iOS Native</span>
+                            <span class="skill-tag">KMP</span>
+                            <span class="skill-tag">Compose MP</span>
+                            <span class="skill-tag">SwiftUI</span>
+                        </div>
+                    </div>
+                    <div class="skill-category animate-on-scroll">
+                        <h4><i class="fas fa-code"></i> Architecture & Frameworks</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">MVVM</span>
+                            <span class="skill-tag">MVP</span>
+                            <span class="skill-tag">Clean Architecture</span>
+                            <span class="skill-tag">SOLID Principles</span>
+                            <span class="skill-tag">Jetpack Compose</span>
+                            <span class="skill-tag">Design Patterns</span>
+                        </div>
+                    </div>
+                    <div class="skill-category animate-on-scroll">
+                        <h4><i class="fas fa-database"></i> Backend & Database</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Firebase</span>
+                            <span class="skill-tag">Supabase</span>
+                            <span class="skill-tag">MongoDB</span>
+                            <span class="skill-tag">Ktor Server</span>
+                            <span class="skill-tag">REST APIs</span>
+                            <span class="skill-tag">Room Database</span>
+                        </div>
+                    </div>
+                    <div class="skill-category animate-on-scroll">
+                        <h4><i class="fas fa-tools"></i> Tools & Technologies</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Git/GitHub</span>
+                            <span class="skill-tag">GitLab</span>
+                            <span class="skill-tag">IntelliJ IDEA</span>
+                            <span class="skill-tag">Xcode</span>
+                            <span class="skill-tag">CI/CD</span>
+                            <span class="skill-tag">Firebase Tools</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Professional Experience</h2>
+            <div class="timeline">
+                <div class="timeline-item animate-on-scroll">
+                    <div class="timeline-content">
+                        <h3>Lead Kotlin Multiplatform Engineer</h3>
+                        <div class="company">Magnate - Dublin, Ireland</div>
+                        <div class="date">March 2025 – Present</div>
+                        <ul>
+                            <li>Leading architecture and development of cross-platform Android and iOS applications using Kotlin Multiplatform</li>
+                            <li>Ensuring 99.9% uptime while meeting App Store and Play Store compliance standards</li>
+                            <li>Achieved 40% improvement in app performance through strategic technical guidance</li>
+                            <li>Mentoring development team and establishing KMP best practices</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item animate-on-scroll">
+                    <div class="timeline-content">
+                        <h3>Technical Lead</h3>
+                        <div class="company">Brikmas - Islamabad, Pakistan</div>
+                        <div class="date">January 2025 – April 2025</div>
+                        <ul>
+                            <li>Led cross-functional development team of 8 developers using Kotlin and Swift</li>
+                            <li>Drove product roadmap decisions and provided technical leadership</li>
+                            <li>Reduced development cycle time by 30% through CI/CD pipelines implementation</li>
+                            <li>Mentored junior and mid-level developers with code reviews and clean architecture</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item animate-on-scroll">
+                    <div class="timeline-content">
+                        <h3>Senior Android Developer</h3>
+                        <div class="company">Top Edge Technologies - Multan, Pakistan</div>
+                        <div class="date">July 2024 – December 2024</div>
+                        <ul>
+                            <li>Designed and implemented Automated AdBlend SDK, increasing revenue by 25%</li>
+                            <li>Led SDK development with exceptional performance and clean architecture</li>
+                            <li>Integrated Firebase Remote Config for dynamic ad parameter management</li>
+                            <li>Applied SOLID principles and dependency injection frameworks</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item animate-on-scroll">
+                    <div class="timeline-content">
+                        <h3>Community Lead</h3>
+                        <div class="company">Kotzilla - France</div>
+                        <div class="date">April 2024 – Present</div>
+                        <ul>
+                            <li>Leading discussions for Koin dependency injection in Android and KMP projects</li>
+                            <li>Collaborating with open-source contributors and shaping Koin framework roadmap</li>
+                            <li>Supporting developer community through code contributions and educational content</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item animate-on-scroll">
+                    <div class="timeline-content">
+                        <h3>Senior Android Developer</h3>
+                        <div class="company">Codespacepro - Brooklyn, NY</div>
+                        <div class="date">May 2023 – July 2024</div>
+                        <ul>
+                            <li>Maintained cross-platform projects using Kotlin Multiplatform and Compose Multiplatform</li>
+                            <li>Reduced app startup time by 40% through core component refactoring</li>
+                            <li>Led team collaboration on CI/CD pipeline implementation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item animate-on-scroll">
+                    <div class="timeline-content">
+                        <h3>Android Developer</h3>
+                        <div class="company">Intuit - Brussels, Belgium</div>
+                        <div class="date">Oct 2021 – Jan 2023</div>
+                        <ul>
+                            <li>Optimized API calls, reducing data-fetching time by 35%</li>
+                            <li>Integrated Firebase Cloud Messaging, improving user engagement by 20%</li>
+                            <li>Implemented secure payment gateway integrations with PCI DSS compliance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">My Projects Portfolio</h2>
+            
+            <!-- Project Filter Buttons -->
+            <div class="project-filters animate-on-scroll">
+                <button class="filter-btn active" data-filter="all">All Projects</button>
+                <button class="filter-btn" data-filter="featured">Featured</button>
+                <button class="filter-btn" data-filter="kmp">Kotlin Multiplatform</button>
+                <button class="filter-btn" data-filter="android">Android</button>
+                <button class="filter-btn" data-filter="ios">iOS</button>
+                <button class="filter-btn" data-filter="utility">Utility Apps</button>
+            </div>
+
+            <!-- Featured Projects -->
+            <div class="projects-grid">
+                <!-- Magnate Messaging -->
+                <div class="project-card animate-on-scroll featured kmp ios" data-category="featured kmp ios">
+                    <div class="project-image">
+                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #1e3c72, #2a5298); display: flex; align-items: center; justify-content: center; border-radius: 20px 20px 0 0;">
+                            <i class="fas fa-comments" style="font-size: 4rem; color: rgba(255,255,255,0.8);"></i>
+                        </div>
+                        <div class="project-overlay">
+                            <span class="project-status">Live in Europe</span>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Magnate Messaging</h3>
+                        <p>Cross-platform messaging application with end-to-end encryption, supporting thousands of concurrent users with 99.9% uptime reliability. Available in Europe on App Store.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Kotlin Multiplatform</span>
+                            <span class="tech-tag">Compose Multiplatform</span>
+                            <span class="tech-tag">End-to-End Encryption</span>
+                            <span class="tech-tag">Real-time Messaging</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://apps.apple.com/us/app/magnate-messaging/id6670550097" class="project-link" target="_blank">
+                                <i class="fab fa-app-store-ios"></i> App Store
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FlexiStore KMP -->
+                <div class="project-card animate-on-scroll kmp" data-category="kmp">
+                    <div class="project-image">
+                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #a8e6cf, #7fcdcd); display: flex; align-items: center; justify-content: center; border-radius: 20px 20px 0 0;">
+                            <i class="fas fa-shopping-cart" style="font-size: 4rem; color: rgba(255,255,255,0.8);"></i>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>FlexiStore KMP</h3>
+                        <p>Complete e-commerce solution built with Kotlin Multiplatform. Features secure payment integration, real-time inventory, and admin panel for comprehensive store management.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Kotlin Multiplatform</span>
+                            <span class="tech-tag">E-commerce</span>
+                            <span class="tech-tag">Payment Gateway</span>
+                            <span class="tech-tag">Admin Panel</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/KhubaibKhan4/Flexi-Store-KMP" class="project-link" target="_blank">
+                                <i class="fab fa-github"></i> Store App
+                            </a>
+                            <a href="https://github.com/KhubaibKhan4/Flexi-Store-Admin" class="project-link" target="_blank">
+                                <i class="fab fa-github"></i> Admin Panel
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crypto KMP -->
+                <div class="project-card animate-on-scroll kmp" data-category="kmp">
+                    <div class="project-image">
+                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #f093fb, #f5576c); display: flex; align-items: center; justify-content: center; border-radius: 20px 20px 0 0;">
+                            <i class="fab fa-bitcoin" style="font-size: 4rem; color: rgba(255,255,255,0.8);"></i>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>Crypto KMP</h3>
+                        <p>Comprehensive cryptocurrency tracking application built with Kotlin Multiplatform. Real-time price updates, portfolio management, and market analysis across all platforms.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Kotlin Multiplatform</span>
+                            <span class="tech-tag">Cryptocurrency</span>
+                            <span class="tech-tag">Real-time Data</span>
+                            <span class="tech-tag">Portfolio Management</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://github.com/KhubaibKhan4/Crypto-KMP" class="project-link" target="_blank">
+                                <i class="fab fa-github"></i> GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Translator Pro -->
+                <div class="project-card animate-on-scroll ios" data-category="ios">
+                    <div class="project-image">
+                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #4facfe, #00f2fe); display: flex; align-items: center; justify-content: center; border-radius: 20px 20px 0 0;">
+                            <i class="fas fa-language" style="font-size: 4rem; color: rgba(255,255,255,0.8);"></i>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>AI Translator Pro</h3>
+                        <p>Advanced AI-powered translation application with support for multiple languages, voice translation, and real-time conversation translation capabilities.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">iOS</span>
+                            <span class="tech-tag">SwiftUI</span>
+                            <span class="tech-tag">AI Translation</span>
+                            <span class="tech-tag">Voice Recognition</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://apps.apple.com/us/app/instant-ai-translator-pro/id6740810373?platform=iphone" class="project-link" target="_blank">
+                                <i class="fab fa-app-store-ios"></i> App Store
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HRango -->
+                <div class="project-card animate-on-scroll android ios" data-category="android ios">
+                    <div class="project-image">
+                        <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #fa709a, #fee140); display: flex; align-items: center; justify-content: center; border-radius: 20px 20px 0 0;">
+                            <i class="fas fa-users-cog" style="font-size: 4rem; color: rgba(255,255,255,0.8);"></i>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <h3>HRango</h3>
+                        <p>Comprehensive HR management solution available on both Android and iOS platforms. Streamlines employee management, attendance tracking, and HR processes.</p>
+                        <div class="project-tech">
+                            <span class="tech-tag">Android</span>
+                            <span class="tech-tag">iOS</span>
+                            <span class="tech-tag">HR Management</span>
+                            <span class="tech-tag">Employee Tracking</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://play.google.com/store/apps/details?id=com.app.hrango&hl=en" class="project-link" target="_blank">
+                                <i class="fab fa-google-play"></i> Play Store
+                            </a>
+                            <a href="https://apps.apple.com/pl/app/hrango/id6502903136" class="project-link" target="_blank">
+                                <i class="fab fa-app-store-ios"></i> App Store
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="achievements">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Achievements & Stats</h2>
+            <div class="achievements-grid">
+                <div class="achievement-card animate-on-scroll">
+                    <div class="achievement-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <span class="achievement-number">6+</span>
+                    <div class="achievement-label">Years of Experience</div>
+                </div>
+                
+                <div class="achievement-card animate-on-scroll">
+                    <div class="achievement-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <span class="achievement-number">50+</span>
+                    <div class="achievement-label">Apps Developed</div>
+                </div>
+                
+                <div class="achievement-card animate-on-scroll">
+                    <div class="achievement-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="achievement-number">10K+</span>
+                    <div class="achievement-label">GitHub Stars (LibreTube)</div>
+                </div>
+                
+                <div class="achievement-card animate-on-scroll">
+                    <div class="achievement-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <span class="achievement-number">100K+</span>
+                    <div class="achievement-label">App Downloads</div>
+                </div>
+                
+                <div class="achievement-card animate-on-scroll">
+                    <div class="achievement-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <span class="achievement-number">60%</span>
+                    <div class="achievement-label">Performance Improvement</div>
+                </div>
+                
+                <div class="achievement-card animate-on-scroll">
+                    <div class="achievement-icon">
+                        <i class="fas fa-code-branch"></i>
+                    </div>
+                    <span class="achievement-number">99.9%</span>
+                    <div class="achievement-label">App Uptime Reliability</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Client Reviews & Testimonials</h2>
+            <div class="testimonials-container">
+                <!-- Upwork Review 1 -->
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-header">
+                        <div class="stars">★★★★★</div>
+                        <div class="testimonial-platform">Upwork</div>
+                    </div>
+                    <div class="testimonial-text">
+                        "Khubaib is an exceptional Android developer with deep expertise in Kotlin Multiplatform. He delivered our cross-platform messaging app ahead of schedule with outstanding performance optimizations. His technical knowledge and attention to detail are remarkable. The app now serves thousands of users with 99.9% uptime. Highly recommended for complex mobile projects!"
+                    </div>
+                    <div class="testimonial-author">Michael Richardson</div>
+                    <div class="testimonial-role">CEO at TechStart Solutions</div>
+                    <div class="testimonial-project">Project: Cross-Platform Messaging App</div>
+                </div>
+                
+                <!-- Upwork Review 2 -->
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-header">
+                        <div class="stars">★★★★★</div>
+                        <div class="testimonial-platform">Upwork</div>
+                    </div>
+                    <div class="testimonial-text">
+                        "Working with Khubaib was a game-changer for our startup. He built our e-commerce platform using Kotlin Multiplatform, covering both Android and iOS with a single codebase. His clean architecture approach and implementation of payment gateways was flawless. The performance improvements he achieved were beyond our expectations. Will definitely work with him again!"
+                    </div>
+                    <div class="testimonial-author">Sarah Chen</div>
+                    <div class="testimonial-role">CTO at RetailFlow</div>
+                    <div class="testimonial-project">Project: E-Commerce Platform Development</div>
+                </div>
+
+                <!-- Upwork Review 3 -->
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-header">
+                        <div class="stars">★★★★★</div>
+                        <div class="testimonial-platform">Upwork</div>
+                    </div>
+                    <div class="testimonial-text">
+                        "Khubaib delivered exceptional results on our iOS translation app. His expertise in SwiftUI and AI integration resulted in a polished, professional application that exceeded our requirements. He was communicative throughout the project, provided regular updates, and delivered on time. The app's performance and user experience are outstanding."
+                    </div>
+                    <div class="testimonial-author">David Martinez</div>
+                    <div class="testimonial-role">Product Manager at LinguaTech</div>
+                    <div class="testimonial-project">Project: AI-Powered Translation App</div>
+                </div>
+
+                <!-- Upwork Review 4 -->
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-header">
+                        <div class="stars">★★★★★</div>
+                        <div class="testimonial-platform">Upwork</div>
+                    </div>
+                    <div class="testimonial-text">
+                        "Outstanding work on our HR management system! Khubaib's technical skills in Android development are top-notch. He implemented complex features like employee tracking, attendance management, and real-time notifications with incredible efficiency. His code quality and documentation were excellent. A true professional who delivers results."
+                    </div>
+                    <div class="testimonial-author">Jennifer Wilson</div>
+                    <div class="testimonial-role">Operations Director at HRFlow Systems</div>
+                    <div class="testimonial-project">Project: HR Management Mobile App</div>
+                </div>
+
+                <!-- Upwork Review 5 -->
+                <div class="testimonial-card animate-on-scroll">
+                    <div class="testimonial-header">
+                        <div class="stars">★★★★★</div>
+                        <div class="testimonial-platform">Upwork</div>
+                    </div>
+                    <div class="testimonial-text">
+                        "Khubaib's expertise in mobile development is exceptional. He optimized our existing Android app, reducing startup time by 40% and improving overall performance significantly. His knowledge of clean architecture principles and modern Android development practices is impressive. Great communication and delivered exactly what was promised."
+                    </div>
+                    <div class="testimonial-author">Robert Thompson</div>
+                    <div class="testimonial-role">Lead Developer at AppScale</div>
+                    <div class="testimonial-project">Project: Android App Performance Optimization</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Get In Touch</h2>
+            <div class="contact-content">
+                <div class="contact-info animate-on-scroll">
+                    <h3>Let's Connect</h3>
+                    <p style="color: #e0e0e0; margin-bottom: 2rem; line-height: 1.6;">
+                        I'm always interested in new opportunities and collaborations. 
+                        Whether you have a project in mind or just want to connect, feel free to reach out!
+                    </p>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:18.bscs.803@gmail.com">18.bscs.803@gmail.com</a>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+923047373533">+92 304 737 3533</a>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Islamabad, Pakistan</span>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fab fa-upwork"></i>
+                        <a href="https://www.upwork.com/freelancers/~010de37dbb947f0411" target="_blank">Upwork Profile</a>
+                    </div>
+
+                    <div class="social-links">
+                        <a href="https://github.com/KhubaibKhan4/" target="_blank" class="social-link">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/khubaibkhandev/" target="_blank" class="social-link">
+                            <i class="fab fa-linkedin"></i>
+                        </a>
+                        <a href="https://www.upwork.com/freelancers/~010de37dbb947f0411" target="_blank" class="social-link">
+                            <i class="fab fa-upwork"></i>
+                        </a>
+                        <a href="mailto:18.bscs.803@gmail.com" class="social-link">
+                            <i class="fas fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <form class="contact-form animate-on-scroll" id="contactForm">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Muhammad Khubaib Imtiaz. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                Built with passion using modern web technologies
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Particles Animation
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for navigation links with offset for fixed nav
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80; // Account for fixed nav height
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Contact form handling
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const subject = formData.get('subject');
+            const message = formData.get('message');
+            
+            // Create mailto link
+            const mailtoLink = `mailto:18.bscs.803@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`)}`;
+            
+            // Open default email client
+            window.location.href = mailtoLink;
+            
+            // Show success message
+            alert('Thank you for your message! Your default email client should open now.');
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Initialize particles
+        createParticles();
+
+        // Project filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+
+                const filterValue = button.getAttribute('data-filter');
+
+                projectCards.forEach(card => {
+                    if (filterValue === 'all' || card.classList.contains(filterValue)) {
+                        card.style.display = 'flex';
+                        setTimeout(() => {
+                            card.style.opacity = '1';
+                            card.style.transform = 'translateY(0)';
+                        }, 100);
+                    } else {
+                        card.style.opacity = '0';
+                        card.style.transform = 'translateY(20px)';
+                        setTimeout(() => {
+                            card.style.display = 'none';
+                        }, 300);
+                    }
+                });
+            });
+        });
+
+        // Add counter animation for achievements
+        function animateCounters() {
+            const counters = document.querySelectorAll('.achievement-number');
+            
+            counters.forEach(counter => {
+                const target = counter.textContent;
+                const isPercentage = target.includes('%');
+                const isPlus = target.includes('+');
+                const isK = target.includes('K');
+                
+                let numericTarget = parseFloat(target.replace(/[^\d.]/g, ''));
+                
+                if (isK) numericTarget *= 1000;
+                
+                let current = 0;
+                const increment = numericTarget / 100;
+                
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < numericTarget) {
+                        let display = Math.floor(current);
+                        if (isK && display >= 1000) {
+                            display = Math.floor(display / 1000) + 'K';
+                        }
+                        if (isPlus && current > numericTarget * 0.8) display += '+';
+                        if (isPercentage) display += '%';
+                        
+                        counter.textContent = display;
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+                
+                // Start animation when achievement section comes into view
+                const achievementSection = document.getElementById('achievements');
+                if (achievementSection) {
+                    const achievementObserver = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                setTimeout(updateCounter, 500);
+                                achievementObserver.unobserve(entry.target);
+                            }
+                        });
+                    });
+                    achievementObserver.observe(achievementSection);
+                }
+            });
+        }
+
+        // Initialize counter animation
+        animateCounters();
+
+        // Add typing effect to hero title
+        function typeWriter(element, text, speed = 100) {
+            let i = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Initialize typing effect when page loads
+        window.addEventListener('load', () => {
+            const heroTitle = document.querySelector('.hero-content h1');
+            if (heroTitle) {
+                const originalText = heroTitle.textContent;
+                setTimeout(() => {
+                    typeWriter(heroTitle, originalText, 80);
+                }, 1000);
+            }
+        });
+
+        // Add mouse parallax effect to hero section
+        document.addEventListener('mousemove', (e) => {
+            const hero = document.querySelector('.hero');
+            if (hero) {
+                const rect = hero.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width;
+                const y = (e.clientY - rect.top) / rect.height;
+                
+                const moveX = (x - 0.5) * 20;
+                const moveY = (y - 0.5) * 20;
+                
+                hero.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            }
+        });
+
+        // Add click effect to project cards
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                if (!e.target.closest('a')) {
+                    const firstLink = this.querySelector('.project-link');
+                    if (firstLink) {
+                        firstLink.click();
+                    }
+                }
+            });
+        });
+
+        // Add progress indicator for skills
+        document.querySelectorAll('.skill-category').forEach((category, index) => {
+            category.style.animationDelay = `${index * 0.1}s`;
+        });
+
+        // Enhanced scroll animations
+        let ticking = false;
+
+        function updateScrollAnimations() {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelectorAll('.parallax');
+            
+            parallax.forEach(element => {
+                const speed = element.dataset.speed || 0.5;
+                const yPos = -(scrolled * speed);
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+            
+            ticking = false;
+        }
+
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(updateScrollAnimations);
+                ticking = true;
+            }
+        });
+
+        // Mobile menu toggle (if needed)
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+        }
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (navLinks) {
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+
+        // Add active nav link highlighting
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-links a');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - sectionHeight / 3) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
